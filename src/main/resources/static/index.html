@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background: #1a1a2e;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+        }
+        h1 {
+            color: #e94560;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        .subtitle {
+            color: #888;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .controls {
+            background: #16213e;
+            border: 1px solid #0f3460;
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            flex: 1;
+            min-width: 140px;
+        }
+        .control-group label {
+            font-size: 0.85rem;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .control-group select,
+        .control-group input {
+            background: #0f3460;
+            color: #e0e0e0;
+            border: 1px solid #1a4a7a;
+            border-radius: 4px;
+            padding: 0.6rem 0.8rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+        .control-group select:focus,
+        .control-group input:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+        .control-group input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        .btn {
+            background: #e94560;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 0.6rem 1.8rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+            height: 40px;
+        }
+        .btn:hover {
+            background: #d63851;
+        }
+        .btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+        .quiz-area {
+            max-width: 800px;
+            width: 100%;
+        }
+        .question-card {
+            background: #16213e;
+            border: 1px solid #0f3460;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .question-number {
+            color: #e94560;
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+        }
+        .question-text {
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.6rem 0.8rem;
+            background: #0f3460;
+            border: 1px solid #1a4a7a;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .option:hover {
+            background: #1a4a7a;
+        }
+        .option input[type="radio"] {
+            accent-color: #e94560;
+        }
+        .option label {
+            cursor: pointer;
+            flex: 1;
+        }
+        .option.correct {
+            background: #1b5e20;
+            border-color: #4caf50;
+        }
+        .option.incorrect {
+            background: #5e1b1b;
+            border-color: #e94560;
+        }
+        .score-bar {
+            background: #16213e;
+            border: 1px solid #0f3460;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .score-bar.visible {
+            display: flex;
+        }
+        .score-text {
+            font-size: 1.1rem;
+        }
+        .score-text span {
+            color: #e94560;
+            font-weight: bold;
+        }
+        .status-message {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+            font-style: italic;
+        }
+        .error-message {
+            color: #e94560;
+            text-align: center;
+            padding: 1rem;
+        }
+        @media (max-width: 600px) {
+            .controls {
+                flex-direction: column;
+            }
+            .control-group {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Quiz Project</h1>
+    <p class="subtitle">Test your knowledge across multiple subjects</p>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="section">Section</label>
+            <select id="section">
+                <option value="math">Mathematics</option>
+                <option value="science">Science</option>
+                <option value="history">History</option>
+                <option value="geography">Geography</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="count">Questions</label>
+            <input type="number" id="count" value="5" min="1" max="20">
+        </div>
+        <button class="btn" id="generateBtn">Generate Quiz</button>
+    </div>
+
+    <div class="quiz-area" id="quizArea">
+        <div class="status-message" id="statusMsg">Select options and click "Generate Quiz" to begin.</div>
+    </div>
+
+    <script>
+        const sectionSelect = document.getElementById('section');
+        const difficultySelect = document.getElementById('difficulty');
+        const countInput = document.getElementById('count');
+        const generateBtn = document.getElementById('generateBtn');
+        const quizArea = document.getElementById('quizArea');
+        const statusMsg = document.getElementById('statusMsg');
+
+        let currentQuestions = [];
+        let currentAnswers = [];
+
+        loadSections();
+
+        async function loadSections() {
+            try {
+                const res = await fetch('/api/sections');
+                const data = await res.json();
+                sectionSelect.innerHTML = '';
+                data.sections.forEach(s => {
+                    const opt = document.createElement('option');
+                    opt.value = s.id;
+                    opt.textContent = s.name;
+                    sectionSelect.appendChild(opt);
+                });
+            } catch (e) {
+                statusMsg.textContent = 'Failed to load sections.';
+            }
+        }
+
+        generateBtn.addEventListener('click', generateQuiz);
+
+        async function generateQuiz() {
+            const section = sectionSelect.value;
+            const difficulty = difficultySelect.value;
+            const count = parseInt(countInput.value) || 5;
+
+            generateBtn.disabled = true;
+            generateBtn.textContent = 'Loading...';
+            statusMsg.textContent = '';
+
+            try {
+                const res = await fetch(`/api/question?section=${section}&difficulty=${difficulty}&count=${count}`);
+                const data = await res.json();
+
+                if (data.error) {
+                    showError(data.error);
+                    return;
+                }
+
+                currentQuestions = data.questions || [];
+                currentAnswers = new Array(currentQuestions.length).fill(null);
+                renderQuestions();
+            } catch (e) {
+                showError('Failed to fetch questions. Is the server running?');
+            } finally {
+                generateBtn.disabled = false;
+                generateBtn.textContent = 'Generate Quiz';
+            }
+        }
+
+        function renderQuestions() {
+            if (currentQuestions.length === 0) {
+                quizArea.innerHTML = '<div class="status-message">No questions returned.</div>';
+                return;
+            }
+
+            let html = '';
+
+            const scoreCorrect = currentAnswers.filter(a => a !== null && a.isCorrect).length;
+            const scoreAnswered = currentAnswers.filter(a => a !== null).length;
+
+            if (scoreAnswered > 0) {
+                html += `
+                    <div class="score-bar visible">
+                        <div class="score-text">Score: <span>${scoreCorrect}</span> / ${scoreAnswered}</div>
+                        <div class="score-text">${scoreAnswered === currentQuestions.length ? 'Quiz complete!' : `${currentQuestions.length - scoreAnswered} remaining`}</div>
+                    </div>
+                `;
+            }
+
+            currentQuestions.forEach((q, i) => {
+                const answer = currentAnswers[i];
+                html += `
+                    <div class="question-card">
+                        <div class="question-number">Question ${i + 1} of ${currentQuestions.length}</div>
+                        <div class="question-text">${q.question}</div>
+                        <div class="options">
+                `;
+                q.options.forEach((opt, oi) => {
+                    let extraClass = '';
+                    let checked = '';
+                    let disabled = '';
+                    if (answer !== null) {
+                        disabled = 'disabled';
+                        if (oi === q.correctIndex) extraClass = ' correct';
+                        else if (oi === answer.selected) extraClass = ' incorrect';
+                    }
+                    html += `
+                        <div class="option${extraClass}">
+                            <input type="radio" name="q${i}" value="${oi}" id="q${i}o${oi}" ${checked} ${disabled} data-qidx="${i}" data-oidx="${oi}">
+                            <label for="q${i}o${oi}">${String.fromCharCode(65 + oi)}. ${opt}</label>
+                        </div>
+                    `;
+                });
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+
+            quizArea.innerHTML = html;
+
+            document.querySelectorAll('input[type="radio"]:not(:disabled)').forEach(radio => {
+                radio.addEventListener('change', handleAnswer);
+            });
+        }
+
+        function handleAnswer(e) {
+            const qIdx = parseInt(e.target.dataset.qidx);
+            const oIdx = parseInt(e.target.dataset.oidx);
+            const q = currentQuestions[qIdx];
+
+            currentAnswers[qIdx] = {
+                selected: oIdx,
+                isCorrect: oIdx === q.correctIndex
+            };
+
+            renderQuestions();
+        }
+
+        function showError(msg) {
+            quizArea.innerHTML = `<div class="error-message">${msg}</div>`;
+        }
+    </script>
+</body>
+</html>
