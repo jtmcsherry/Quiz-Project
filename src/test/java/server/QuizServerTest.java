@@ -156,19 +156,37 @@ class QuizServerTest {
 
     @Test
     @Order(7)
-    void testQuizCheckCorrect() throws Exception {
-        HttpRequest request = HttpRequest.newBuilder()
+    void testQuizCheckCorrectAndWrong() throws Exception {
+        // Submit a wrong answer first — unlocks the correctAnswer
+        HttpRequest wrongReq = HttpRequest.newBuilder()
                 .uri(URI.create("http://localhost:" + port + "/api/quiz/check"))
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(
-                        "{\"quizId\":\"" + quizId + "\",\"questionId\":0,\"answer\":\"42\"}"))
+                        "{\"quizId\":\"" + quizId + "\",\"questionId\":0,\"answer\":\"-99999\"}"))
                 .build();
 
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        assertEquals(200, response.statusCode());
-        assertTrue(response.body().contains("\"correct\":true"));
-        assertTrue(response.body().contains("\"attemptsUsed\":1"));
-        assertTrue(response.body().contains("\"locked\":true"));
+        HttpResponse<String> wrongRes = client.send(wrongReq, HttpResponse.BodyHandlers.ofString());
+        assertEquals(200, wrongRes.statusCode());
+        assertTrue(wrongRes.body().contains("\"correct\":false"));
+        assertTrue(wrongRes.body().contains("\"attemptsUsed\":1"));
+        assertTrue(wrongRes.body().contains("\"locked\":false"));
+
+        // Extract correctAnswer from the wrong response
+        String correctAnswer = wrongRes.body().split("\"correctAnswer\":\"")[1].split("\"")[0];
+
+        // Submit the correct answer on second try
+        HttpRequest correctReq = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/api/quiz/check"))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(
+                        "{\"quizId\":\"" + quizId + "\",\"questionId\":0,\"answer\":\"" + correctAnswer + "\"}"))
+                .build();
+
+        HttpResponse<String> correctRes = client.send(correctReq, HttpResponse.BodyHandlers.ofString());
+        assertEquals(200, correctRes.statusCode());
+        assertTrue(correctRes.body().contains("\"correct\":true"));
+        assertTrue(correctRes.body().contains("\"attemptsUsed\":2"));
+        assertTrue(correctRes.body().contains("\"locked\":true"));
     }
 
     @Test
