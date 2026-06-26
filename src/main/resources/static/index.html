@@ -31,12 +31,102 @@
             margin-bottom: 2rem;
             text-align: center;
         }
+
+        .auth-section {
+            background: #16213e;
+            border: 1px solid #0f3460;
+            border-radius: 8px;
+            padding: 2rem;
+            max-width: 400px;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+        .auth-section h2 {
+            color: #e94560;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid #0f3460;
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            color: #888;
+            transition: color 0.2s, border-color 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+        .auth-tab.active {
+            color: #e94560;
+            border-bottom-color: #e94560;
+        }
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .auth-form.hidden {
+            display: none;
+        }
+        .auth-form input {
+            background: #0f3460;
+            color: #e0e0e0;
+            border: 1px solid #1a4a7a;
+            border-radius: 4px;
+            padding: 0.6rem 0.8rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+        .auth-form input:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+        .auth-message {
+            text-align: center;
+            font-size: 0.9rem;
+            min-height: 1.2rem;
+        }
+        .auth-message.error { color: #e94560; }
+        .auth-message.success { color: #4caf50; }
+
+        .user-bar {
+            display: none;
+            background: #16213e;
+            border: 1px solid #0f3460;
+            border-radius: 8px;
+            padding: 0.8rem 1.5rem;
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 1rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .user-bar.visible { display: flex; }
+        .user-bar .username { color: #e94560; font-weight: bold; }
+        .user-bar button {
+            background: transparent;
+            color: #888;
+            border: 1px solid #555;
+            border-radius: 4px;
+            padding: 0.3rem 0.8rem;
+            font-family: 'Courier New', Courier, monospace;
+            cursor: pointer;
+        }
+        .user-bar button:hover {
+            color: #e94560;
+            border-color: #e94560;
+        }
+
         .controls {
+            display: none;
             background: #16213e;
             border: 1px solid #0f3460;
             border-radius: 8px;
             padding: 1.5rem;
-            display: flex;
             flex-wrap: wrap;
             gap: 1rem;
             align-items: flex-end;
@@ -44,6 +134,7 @@
             width: 100%;
             margin-bottom: 2rem;
         }
+        .controls.visible { display: flex; }
         .control-group {
             display: flex;
             flex-direction: column;
@@ -88,13 +179,18 @@
             white-space: nowrap;
             height: 40px;
         }
-        .btn:hover {
-            background: #d63851;
-        }
+        .btn:hover { background: #d63851; }
         .btn:disabled {
             background: #555;
             cursor: not-allowed;
         }
+        .btn-secondary {
+            background: transparent;
+            color: #e0e0e0;
+            border: 1px solid #0f3460;
+        }
+        .btn-secondary:hover { background: #0f3460; }
+
         .quiz-area {
             max-width: 800px;
             width: 100%;
@@ -116,40 +212,52 @@
             margin-bottom: 1rem;
             line-height: 1.5;
         }
-        .options {
+        .answer-row {
             display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-        .option {
-            display: flex;
-            align-items: center;
             gap: 0.6rem;
-            padding: 0.6rem 0.8rem;
+            align-items: center;
+        }
+        .answer-row input[type="text"] {
+            flex: 1;
             background: #0f3460;
+            color: #e0e0e0;
             border: 1px solid #1a4a7a;
             border-radius: 4px;
-            cursor: pointer;
-            transition: background 0.15s;
+            padding: 0.6rem 0.8rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
         }
-        .option:hover {
-            background: #1a4a7a;
-        }
-        .option input[type="radio"] {
-            accent-color: #e94560;
-        }
-        .option label {
-            cursor: pointer;
-            flex: 1;
-        }
-        .option.correct {
-            background: #1b5e20;
-            border-color: #4caf50;
-        }
-        .option.incorrect {
-            background: #5e1b1b;
+        .answer-row input[type="text"]:focus {
+            outline: none;
             border-color: #e94560;
         }
+        .answer-row input[type="text"]:disabled {
+            background: #1a1a2e;
+            border-color: #333;
+            color: #666;
+        }
+        .feedback {
+            margin-top: 0.5rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        .feedback.correct {
+            background: #1b5e20;
+            border: 1px solid #4caf50;
+            color: #a5d6a7;
+        }
+        .feedback.incorrect {
+            background: #5e1b1b;
+            border: 1px solid #e94560;
+            color: #ef9a9a;
+        }
+        .feedback.locked {
+            background: #333;
+            border: 1px solid #555;
+            color: #888;
+        }
+
         .score-bar {
             background: #16213e;
             border: 1px solid #0f3460;
@@ -160,16 +268,43 @@
             align-items: center;
             margin-bottom: 1.5rem;
         }
-        .score-bar.visible {
-            display: flex;
+        .score-bar.visible { display: flex; }
+        .score-text { font-size: 1.1rem; }
+        .score-text span { color: #e94560; font-weight: bold; }
+
+        .stats-panel {
+            display: none;
+            background: #16213e;
+            border: 1px solid #0f3460;
+            border-radius: 8px;
+            padding: 1.5rem;
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 2rem;
         }
-        .score-text {
-            font-size: 1.1rem;
+        .stats-panel.visible { display: block; }
+        .stats-panel h2 { color: #e94560; margin-bottom: 1rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
         }
-        .score-text span {
-            color: #e94560;
-            font-weight: bold;
+        .stat-item {
+            background: #0f3460;
+            border-radius: 4px;
+            padding: 0.8rem;
         }
+        .stat-label {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+        .stat-value {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            margin-top: 0.2rem;
+        }
+
         .status-message {
             text-align: center;
             padding: 2rem;
@@ -181,13 +316,11 @@
             text-align: center;
             padding: 1rem;
         }
+
         @media (max-width: 600px) {
-            .controls {
-                flex-direction: column;
-            }
-            .control-group {
-                min-width: 100%;
-            }
+            .controls { flex-direction: column; }
+            .control-group { min-width: 100%; }
+            .stats-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -195,14 +328,45 @@
     <h1>Quiz Project</h1>
     <p class="subtitle">Test your knowledge across multiple subjects</p>
 
-    <div class="controls">
+    <div class="auth-section" id="authSection">
+        <h2>Account</h2>
+        <div class="auth-tabs">
+            <div class="auth-tab active" id="loginTab" onclick="showAuthTab('login')">Login</div>
+            <div class="auth-tab" id="registerTab" onclick="showAuthTab('register')">Register</div>
+        </div>
+        <div class="auth-form" id="loginForm">
+            <input type="text" id="loginUsername" placeholder="Username">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button class="btn" onclick="login()">Log In</button>
+        </div>
+        <div class="auth-form hidden" id="registerForm">
+            <input type="text" id="registerUsername" placeholder="Username">
+            <input type="password" id="registerPassword" placeholder="Password">
+            <button class="btn" onclick="register()">Register</button>
+        </div>
+        <div class="auth-message" id="authMessage"></div>
+    </div>
+
+    <div class="user-bar" id="userBar">
+        <div>Logged in as <span class="username" id="displayUsername"></span></div>
+        <div>
+            <button onclick="showStats()">My Stats</button>
+            <button onclick="logout()" style="margin-left:0.5rem;">Logout</button>
+        </div>
+    </div>
+
+    <div class="stats-panel" id="statsPanel">
+        <h2>My Stats</h2>
+        <div class="stats-grid" id="statsGrid"></div>
+        <button class="btn btn-secondary" style="margin-top:1rem;" onclick="hideStats()">Close</button>
+    </div>
+
+    <div class="controls" id="controls">
         <div class="control-group">
             <label for="section">Section</label>
             <select id="section">
                 <option value="math">Mathematics</option>
                 <option value="science">Science</option>
-                <option value="history">History</option>
-                <option value="geography">Geography</option>
             </select>
         </div>
         <div class="control-group">
@@ -221,7 +385,7 @@
     </div>
 
     <div class="quiz-area" id="quizArea">
-        <div class="status-message" id="statusMsg">Select options and click "Generate Quiz" to begin.</div>
+        <div class="status-message" id="statusMsg">Log in to get started.</div>
     </div>
 
     <script>
@@ -231,9 +395,23 @@
         const generateBtn = document.getElementById('generateBtn');
         const quizArea = document.getElementById('quizArea');
         const statusMsg = document.getElementById('statusMsg');
+        const authSection = document.getElementById('authSection');
+        const userBar = document.getElementById('userBar');
+        const displayUsername = document.getElementById('displayUsername');
+        const controls = document.getElementById('controls');
+        const authMessage = document.getElementById('authMessage');
+        const statsPanel = document.getElementById('statsPanel');
+        const statsGrid = document.getElementById('statsGrid');
 
-        let currentQuestions = [];
-        let currentAnswers = [];
+        let currentQuizId = null;
+        let questionStates = [];
+        let allLocked = false;
+        let sessionToken = localStorage.getItem('quizToken');
+        let loggedInUsername = localStorage.getItem('quizUsername');
+
+        if (sessionToken && loggedInUsername) {
+            showLoggedIn(loggedInUsername);
+        }
 
         loadSections();
 
@@ -253,19 +431,160 @@
             }
         }
 
-        generateBtn.addEventListener('click', generateQuiz);
+        function showAuthTab(tab) {
+            document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+            document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+            document.getElementById('loginTab').classList.toggle('active', tab === 'login');
+            document.getElementById('registerTab').classList.toggle('active', tab === 'register');
+            authMessage.textContent = '';
+            authMessage.className = 'auth-message';
+        }
 
-        async function generateQuiz() {
+        async function register() {
+            const username = document.getElementById('registerUsername').value.trim();
+            const password = document.getElementById('registerPassword').value.trim();
+            if (!username || !password) {
+                showAuthMsg('Please fill in all fields.', 'error');
+                return;
+            }
+            try {
+                const res = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({username, password})
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showAuthMsg('Account created! You can now log in.', 'success');
+                    showAuthTab('login');
+                    document.getElementById('loginUsername').value = username;
+                } else {
+                    showAuthMsg(data.error || 'Registration failed.', 'error');
+                }
+            } catch (e) {
+                showAuthMsg('Failed to connect to server.', 'error');
+            }
+        }
+
+        async function login() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            if (!username || !password) {
+                showAuthMsg('Please fill in all fields.', 'error');
+                return;
+            }
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({username, password})
+                });
+                const data = await res.json();
+                if (data.success) {
+                    sessionToken = data.token;
+                    loggedInUsername = data.username;
+                    localStorage.setItem('quizToken', sessionToken);
+                    localStorage.setItem('quizUsername', loggedInUsername);
+                    showLoggedIn(loggedInUsername);
+                } else {
+                    showAuthMsg(data.error || 'Login failed.', 'error');
+                }
+            } catch (e) {
+                showAuthMsg('Failed to connect to server.', 'error');
+            }
+        }
+
+        function showLoggedIn(username) {
+            authSection.style.display = 'none';
+            userBar.classList.add('visible');
+            displayUsername.textContent = username;
+            controls.classList.add('visible');
+            statusMsg.textContent = 'Select options and click "Generate Quiz" to begin.';
+        }
+
+        function logout() {
+            sessionToken = null;
+            loggedInUsername = null;
+            localStorage.removeItem('quizToken');
+            localStorage.removeItem('quizUsername');
+            authSection.style.display = 'block';
+            userBar.classList.remove('visible');
+            controls.classList.remove('visible');
+            statsPanel.classList.remove('visible');
+            quizArea.innerHTML = '<div class="status-message">Log in to get started.</div>';
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+            showAuthTab('login');
+        }
+
+        function showAuthMsg(text, type) {
+            authMessage.textContent = text;
+            authMessage.className = 'auth-message ' + type;
+        }
+
+        async function showStats() {
+            try {
+                const res = await fetch('/api/stats?token=' + encodeURIComponent(sessionToken));
+                const data = await res.json();
+                if (!data.success) {
+                    showAuthMsg(data.error || 'Failed to load stats.', 'error');
+                    return;
+                }
+                if (data.gamesPlayed === 0) {
+                    statsGrid.innerHTML = '<div class="stat-item" style="grid-column: 1 / -1;"><p>No games played yet. Take a quiz to see your stats!</p></div>';
+                } else {
+                    statsGrid.innerHTML = `
+                        <div class="stat-item">
+                            <div class="stat-label">Games Played</div>
+                            <div class="stat-value">${data.gamesPlayed}</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Average Score</div>
+                            <div class="stat-value">${data.averagePercentage.toFixed(1)}%</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Avg Duration</div>
+                            <div class="stat-value">${Math.round(data.averageDurationSeconds)}s</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Favorite Section</div>
+                            <div class="stat-value">${data.mostCommonSection || '-'}</div>
+                        </div>
+                    `;
+                }
+                statsPanel.classList.add('visible');
+            } catch (e) {
+                showAuthMsg('Failed to load stats.', 'error');
+            }
+        }
+
+        function hideStats() {
+            statsPanel.classList.remove('visible');
+        }
+
+        generateBtn.addEventListener('click', startQuiz);
+
+        async function startQuiz() {
             const section = sectionSelect.value;
             const difficulty = difficultySelect.value;
             const count = parseInt(countInput.value) || 5;
 
             generateBtn.disabled = true;
-            generateBtn.textContent = 'Loading...';
+            generateBtn.textContent = 'Starting...';
             statusMsg.textContent = '';
+            hideStats();
 
             try {
-                const res = await fetch(`/api/question?section=${section}&difficulty=${difficulty}&count=${count}`);
+                const res = await fetch('/api/quiz/start', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        token: sessionToken,
+                        section: section,
+                        difficulty: difficulty,
+                        count: count
+                    })
+                });
                 const data = await res.json();
 
                 if (data.error) {
@@ -273,85 +592,163 @@
                     return;
                 }
 
-                currentQuestions = data.questions || [];
-                currentAnswers = new Array(currentQuestions.length).fill(null);
+                currentQuizId = data.quizId;
+                const questions = data.questions || [];
+                questionStates = questions.map(q => ({
+                    id: q.id,
+                    question: q.question,
+                    locked: false,
+                    feedback: null
+                }));
+                allLocked = false;
                 renderQuestions();
             } catch (e) {
-                showError('Failed to fetch questions. Is the server running?');
+                showError('Failed to start quiz. Is the server running?');
             } finally {
                 generateBtn.disabled = false;
                 generateBtn.textContent = 'Generate Quiz';
             }
         }
 
+        async function checkAnswer(questionId) {
+            const input = document.getElementById('answerInput_' + questionId);
+            const btn = document.getElementById('checkBtn_' + questionId);
+            const answer = input.value.trim();
+            if (!answer) return;
+
+            btn.disabled = true;
+            btn.textContent = 'Checking...';
+
+            try {
+                const res = await fetch('/api/quiz/check', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        quizId: currentQuizId,
+                        questionId: questionId,
+                        answer: answer
+                    })
+                });
+                const data = await res.json();
+
+                if (data.error) {
+                    showError(data.error);
+                    return;
+                }
+
+                const state = questionStates.find(s => s.id === questionId);
+
+                if (data.correct) {
+                    state.feedback = { type: 'correct', text: 'Correct!' };
+                } else {
+                    const remaining = data.locked ? 'No attempts remaining.' : '1 attempt remaining.';
+                    state.feedback = { type: 'incorrect', text: 'Incorrect. The answer was: ' + data.correctAnswer + '. ' + remaining };
+                }
+
+                if (data.locked) {
+                    state.locked = true;
+                    input.disabled = true;
+                }
+
+                // TODO: Update score bar after each check
+                renderQuestions();
+            } catch (e) {
+                showError('Failed to check answer.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Check';
+            }
+        }
+
+        async function submitQuiz() {
+            try {
+                const res = await fetch('/api/quiz/submit', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ quizId: currentQuizId })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    quizArea.innerHTML = `
+                        <div class="score-bar visible">
+                            <div class="score-text">Final Score: <span>${data.score}</span> / ${data.total}</div>
+                            <div class="score-text">Time: ${data.durationSeconds}s</div>
+                        </div>
+                        <div class="status-message">Quiz submitted! Your result has been saved.</div>
+                    `;
+                    currentQuizId = null;
+                    questionStates = [];
+                } else {
+                    showError(data.error || 'Failed to submit quiz.');
+                }
+            } catch (e) {
+                showError('Failed to submit quiz.');
+            }
+        }
+
         function renderQuestions() {
-            if (currentQuestions.length === 0) {
+            if (questionStates.length === 0) {
                 quizArea.innerHTML = '<div class="status-message">No questions returned.</div>';
                 return;
             }
 
             let html = '';
+            let answeredCount = 0;
+            let correctCount = 0;
 
-            const scoreCorrect = currentAnswers.filter(a => a !== null && a.isCorrect).length;
-            const scoreAnswered = currentAnswers.filter(a => a !== null).length;
+            questionStates.forEach((state, i) => {
+                if (state.locked) answeredCount++;
+                if (state.feedback && state.feedback.type === 'correct') correctCount++;
+            });
 
-            if (scoreAnswered > 0) {
+            allLocked = questionStates.every(s => s.locked);
+
+            if (answeredCount > 0) {
                 html += `
                     <div class="score-bar visible">
-                        <div class="score-text">Score: <span>${scoreCorrect}</span> / ${scoreAnswered}</div>
-                        <div class="score-text">${scoreAnswered === currentQuestions.length ? 'Quiz complete!' : `${currentQuestions.length - scoreAnswered} remaining`}</div>
+                        <div class="score-text">Score: <span>${correctCount}</span> / ${answeredCount}</div>
+                        <div class="score-text">${allLocked ? (answeredCount === questionStates.length ? 'All answered!' : '') : `${questionStates.length - answeredCount} remaining`}</div>
                     </div>
                 `;
             }
 
-            currentQuestions.forEach((q, i) => {
-                const answer = currentAnswers[i];
+            questionStates.forEach((state, i) => {
+                const feedbackClass = state.feedback ? state.feedback.type : '';
                 html += `
                     <div class="question-card">
-                        <div class="question-number">Question ${i + 1} of ${currentQuestions.length}</div>
-                        <div class="question-text">${q.question}</div>
-                        <div class="options">
-                `;
-                q.options.forEach((opt, oi) => {
-                    let extraClass = '';
-                    let checked = '';
-                    let disabled = '';
-                    if (answer !== null) {
-                        disabled = 'disabled';
-                        if (oi === q.correctIndex) extraClass = ' correct';
-                        else if (oi === answer.selected) extraClass = ' incorrect';
-                    }
-                    html += `
-                        <div class="option${extraClass}">
-                            <input type="radio" name="q${i}" value="${oi}" id="q${i}o${oi}" ${checked} ${disabled} data-qidx="${i}" data-oidx="${oi}">
-                            <label for="q${i}o${oi}">${String.fromCharCode(65 + oi)}. ${opt}</label>
+                        <div class="question-number">Question ${i + 1} of ${questionStates.length}</div>
+                        <div class="question-text">${state.question}</div>
+                        <div class="answer-row">
+                            <input type="text" id="answerInput_${state.id}" placeholder="Type your answer..." ${state.locked ? 'disabled' : ''}>
+                            <button class="btn" id="checkBtn_${state.id}" onclick="checkAnswer(${state.id})" ${state.locked ? 'disabled' : ''} style="white-space:nowrap;padding:0.6rem 1rem;">Check</button>
                         </div>
-                    `;
-                });
-                html += `
-                        </div>
+                        ${state.feedback ? `<div class="feedback ${feedbackClass}">${state.feedback.text}</div>` : ''}
                     </div>
                 `;
             });
 
+            if (allLocked) {
+                html += `
+                    <div style="text-align:center;margin-top:1rem;">
+                        <button class="btn" onclick="submitQuiz()" style="font-size:1.1rem;padding:0.8rem 2.5rem;">Finish Quiz</button>
+                    </div>
+                `;
+            }
+
             quizArea.innerHTML = html;
 
-            document.querySelectorAll('input[type="radio"]:not(:disabled)').forEach(radio => {
-                radio.addEventListener('change', handleAnswer);
+            // Allow pressing Enter to check answer
+            questionStates.forEach(state => {
+                const input = document.getElementById('answerInput_' + state.id);
+                if (input && !input.disabled) {
+                    input.addEventListener('keypress', function(e) {
+                        if (e.key === 'Enter') {
+                            checkAnswer(state.id);
+                        }
+                    });
+                }
             });
-        }
-
-        function handleAnswer(e) {
-            const qIdx = parseInt(e.target.dataset.qidx);
-            const oIdx = parseInt(e.target.dataset.oidx);
-            const q = currentQuestions[qIdx];
-
-            currentAnswers[qIdx] = {
-                selected: oIdx,
-                isCorrect: oIdx === q.correctIndex
-            };
-
-            renderQuestions();
         }
 
         function showError(msg) {
